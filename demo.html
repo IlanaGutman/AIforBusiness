@@ -12,7 +12,7 @@ x.fillStyle='#F2A93B';x.beginPath();x.arc(565,155,82,0,7);x.fill();x.fillStyle='
 function pill(t,col,bg){x.font='700 24px '+F;const w=x.measureText(t).width+36;rr(1072-w,22,w,44,22);x.fillStyle=bg;x.fill();x.fillStyle=col;x.fillText(t,1072-w+18,52);}
 function frame(now){const T=(now/1000)%L,r=rev(T),yF=rev(FIND)*BH,yS=rev(STOP)*BH;x.globalAlpha=1;x.fillStyle='#0B1220';x.fillRect(0,0,1100,600);
 rr(4,4,1092,592,18);x.fillStyle='#111B2E';x.fill();x.strokeStyle='rgba(56,198,224,.3)';x.lineWidth=2;x.stroke();
-x.fillStyle='#EEF2F6';x.font='700 26px '+F;x.fillText('InSpec AI · operator screen',28,52);
+x.fillStyle='#EEF2F6';x.font='700 26px '+F;x.fillText('Illustrative simulation · not the product UI',28,52);
 if(T<MARK)pill('CHECKING','#7FE0F0','rgba(56,198,224,.18)');else if(T<STOP)pill('MISTAKE FOUND','#0B1220','#F2A93B');else if(T<RES)pill('PRINTER STOPPED','#0B1220','#F2A93B');else pill('PRINTING AGAIN','#7FE0F0','rgba(56,198,224,.18)');
 let cur=steps[0];steps.forEach(s=>{if(T>=s[0])cur=s;});const ca=Math.min(1,(T-cur[0])/.35);
 rr(24,80,1052,54,12);x.fillStyle='#0B1220';x.fill();x.globalAlpha=ca;x.fillStyle='#F2A93B';x.beginPath();x.arc(56,107,18,0,7);x.fill();x.fillStyle='#0B1220';x.font='700 24px '+F;x.fillText(cur[1],49,116);x.fillStyle='#EEF2F6';x.font='700 30px '+F;x.fillText(cur[2],88,118);x.globalAlpha=1;
