@@ -32,10 +32,8 @@ Jump straight to it: https://ilanagutman.github.io/AIforBusiness/#7
 10. Strategic question 2: Will the tool replace the human?
 11. Strategic question 3: Will AI kill the need for the tool?
 12. Limitations
-13. Two-week pilot plan
-14. The vision: from inspection to unattended printing
-15. Verdict and questions
-16. Appendix: ROI model and sensitivity (backup)
+13. The vision: from inspection to unattended printing
+14. Verdict, thank you and questions
 
 > The demo is an illustrative simulation, not the real product UI or footage.
 > The business-case figures are product-expert estimates and model assumptions for one printer, not measured customer results.
