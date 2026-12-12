@@ -46,3 +46,15 @@ Jump straight to it: https://ilanagutman.github.io/AIforBusiness/#7
 - `index.html`: the whole presentation
 - `demo.html`: the demo animation shown on slide 7
 - `img/`: workflow images used on slides 2 and 4
+
+## Photo credits
+
+Slide 2 photos are from Wikimedia Commons:
+- Stadium flags and banners: U.S. Army, CC BY 2.0
+- Billboards: Eden, Janine and Jim, CC BY 2.0
+- Trade-show booths: Jo-macmac, CC0
+- Sports-arena graphics: Robert Kalmbach, CC BY 4.0
+- Vehicle wraps: Kenneth Li, CC BY-SA 2.0
+- Aircraft livery: Dave Montiverdi, CC BY-SA 4.0
+- Wall graphics: FingerWiki, CC BY-SA 4.0
+- Retail signage: Deerpeter, CC BY-SA 4.0
