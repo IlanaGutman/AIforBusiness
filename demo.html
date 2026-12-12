@@ -2,7 +2,7 @@
 const c=document.getElementById('c'),x=c.getContext('2d');x.scale(2,2);
 const F='system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif';
 const BW=696,BH=360,CX=380,CY=196,DX=24,DY=196,DW=320,DH=BH*320/BW,SX=210,FIND=2.2,MARK=3.8,STOP=5.4,DEC=7.2,RES=11.6,L=16;
-const steps=[[0,'1','The printer prints a store banner'],[FIND,'2','A nozzle clogs: a white line appears'],[MARK,'3','The AI sees it doesn’t match the design'],[STOP,'4','The printer stops by itself'],[DEC,'5','A person decides what to do']];
+const steps=[[0,'1','The printer prints a store banner'],[FIND,'2','A nozzle clogs: a white line appears'],[MARK,'3','The AI sees it doesn’t match the design'],[STOP,'4','The printer stops by itself'],[DEC,'5','The AI fixes it and printing resumes']];
 function rr(a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath();}
 function rev(T){return T<STOP?T/9:T<RES?STOP/9:Math.min(1,(T-RES)/3.6);}
 function banner(){x.fillStyle='#1D4E8C';x.fillRect(0,0,BW,BH);x.fillStyle='#F2A93B';x.fillRect(0,316,BW,44);
@@ -13,7 +13,7 @@ function pill(t,col,bg){x.font='700 24px '+F;const w=x.measureText(t).width+36;r
 function frame(now){const T=(now/1000)%L,r=rev(T),yF=rev(FIND)*BH,yS=rev(STOP)*BH;x.globalAlpha=1;x.fillStyle='#0B1220';x.fillRect(0,0,1100,600);
 rr(4,4,1092,592,18);x.fillStyle='#111B2E';x.fill();x.strokeStyle='rgba(56,198,224,.3)';x.lineWidth=2;x.stroke();
 x.fillStyle='#EEF2F6';x.font='700 26px '+F;x.fillText('Illustrative simulation · not the product UI',28,52);
-if(T<MARK)pill('CHECKING','#7FE0F0','rgba(56,198,224,.18)');else if(T<STOP)pill('MISTAKE FOUND','#0B1220','#F2A93B');else if(T<RES)pill('PRINTER STOPPED','#0B1220','#F2A93B');else pill('PRINTING AGAIN','#7FE0F0','rgba(56,198,224,.18)');
+if(T<MARK)pill('CHECKING','#7FE0F0','rgba(56,198,224,.18)');else if(T<STOP)pill('MISTAKE FOUND','#0B1220','#F2A93B');else if(T<DEC)pill('PRINTER STOPPED','#0B1220','#F2A93B');else if(T<RES)pill('AUTO-FIX','#0B1220','#38C6E0');else pill('PRINTING AGAIN','#7FE0F0','rgba(56,198,224,.18)');
 let cur=steps[0];steps.forEach(s=>{if(T>=s[0])cur=s;});const ca=Math.min(1,(T-cur[0])/.35);
 rr(24,80,1052,54,12);x.fillStyle='#0B1220';x.fill();x.globalAlpha=ca;x.fillStyle='#F2A93B';x.beginPath();x.arc(56,107,18,0,7);x.fill();x.fillStyle='#0B1220';x.font='700 24px '+F;x.fillText(cur[1],49,116);x.fillStyle='#EEF2F6';x.font='700 30px '+F;x.fillText(cur[2],88,118);x.globalAlpha=1;
 x.fillStyle='#38C6E0';x.font='700 24px '+F;x.fillText('Design file',DX,DY-12);x.fillText('Camera: what is printing now',CX,CY-12);
@@ -27,16 +27,10 @@ if(T>=FIND&&T<RES){x.fillStyle='#F2A93B';x.fillRect(CX+14+7*31,hy+4,8,5);}
 if(T>=MARK&&T<RES){const p=Math.min(1,(T-MARK)/.5),bt=CY+yF-8,bh=Math.min(r*BH,yS)-yF+16,per=2*(62+bh);x.setLineDash([per*p,per]);x.strokeStyle='#F2A93B';x.lineWidth=5;rr(CX+SX-23,bt,62,bh,6);x.stroke();x.setLineDash([]);
 const a=Math.min(1,(T-MARK-.4)/.3);if(a>0&&T<STOP+.3){x.globalAlpha=a;rr(CX+300,CY+20,370,94,12);x.fillStyle='#0B1220';x.fill();x.strokeStyle='#F2A93B';x.lineWidth=3;x.stroke();x.fillStyle='#F2A93B';x.font='700 26px '+F;x.fillText('Doesn’t match the design',CX+318,CY+58);x.fillStyle='#EEF2F6';x.font='24px '+F;x.fillText('Missing ink · serious',CX+318,CY+94);x.globalAlpha=1;}}
 if(T>=STOP&&T<RES+.6){const a=Math.min(1,(T-STOP)/.4)*(T>RES?1-(T-RES)/.6:1),X0=CX+88,Y0=CY+50;x.globalAlpha=a*.72;x.fillStyle='#0B1220';x.fillRect(CX,CY,BW,BH);x.globalAlpha=a;rr(X0,Y0,520,260,16);x.fillStyle='#111B2E';x.fill();x.strokeStyle='#F2A93B';x.lineWidth=3;x.stroke();
-x.fillStyle='#F2A93B';x.font='700 32px '+F;x.fillText(T<RES?'Printer stopped':'Back to printing',X0+30,Y0+50);
-const CL=DEC+2.2,DN=DEC+2.8;x.fillStyle='#EEF2F6';x.font='26px '+F;
-if(T<DEC)x.fillText('Waiting for the operator…',X0+30,Y0+96);
-else if(T<DN){x.beginPath();x.arc(X0+42,Y0+80,8,0,7);x.fill();x.beginPath();x.arc(X0+42,Y0+104,14,Math.PI,0);x.fill();x.font='700 26px '+F;x.fillText('Operator decides:',X0+66,Y0+100);
-const hit=T>=CL;rr(X0+30,Y0+136,210,62,12);x.fillStyle='#16223A';x.fill();x.strokeStyle='#3A4A66';x.lineWidth=2;x.stroke();x.fillStyle='#A9B6C8';x.font='600 24px '+F;x.fillText('Keep printing',X0+56,Y0+175);
-rr(X0+260,Y0+136,230,62,12);x.fillStyle=hit?'#F2A93B':'rgba(242,169,59,.18)';x.fill();x.strokeStyle='#F2A93B';x.lineWidth=hit?5:2;x.stroke();x.fillStyle=hit?'#0B1220':'#F2A93B';x.font='700 24px '+F;x.fillText('Clean & reprint',X0+284,Y0+175);
-const m=Math.min(1,Math.max(0,(T-DEC-.6)/1.4)),e=1-Math.pow(1-m,3),px=X0+470-(X0+470-(X0+380))*e,py=Y0+250-(Y0+250-(Y0+172))*e;
-x.fillStyle='#FFFFFF';x.strokeStyle='#0B1220';x.lineWidth=2;x.beginPath();x.moveTo(px,py);x.lineTo(px,py+30);x.lineTo(px+8,py+23);x.lineTo(px+14,py+36);x.lineTo(px+20,py+33);x.lineTo(px+14,py+21);x.lineTo(px+24,py+21);x.closePath();x.fill();x.stroke();
-if(hit&&T<CL+.4){x.globalAlpha=a*(1-(T-CL)/.4);x.strokeStyle='#FFFFFF';x.lineWidth=3;x.beginPath();x.arc(px,py,10+40*(T-CL),0,7);x.stroke();x.globalAlpha=a;}}
-else{x.fillText(T<RES?'Operator chose: clean and reprint':'Fixed. Only 0.4 m was wasted',X0+30,Y0+96);const f=Math.min(1,Math.max(0,(T-DN)/(RES-DN-.2)));x.fillStyle='#A9B6C8';x.font='24px '+F;x.fillText(f<1?'Cleaning the nozzle…':'Nozzle clean',X0+30,Y0+150);rr(X0+30,Y0+172,460,16,8);x.fillStyle='rgba(238,242,246,.15)';x.fill();rr(X0+30,Y0+172,Math.max(16,460*f),16,8);x.fillStyle='#38C6E0';x.fill();}
+x.fillStyle='#F2A93B';x.font='700 32px '+F;x.fillText(T<DEC?'Printer stopped':T<RES?'Fixing by itself':'Back to printing',X0+30,Y0+50);
+x.fillStyle='#EEF2F6';x.font='26px '+F;
+if(T<DEC){x.fillText('AI diagnosis: clogged nozzle',X0+30,Y0+96);x.fillStyle='#A9B6C8';x.font='24px '+F;x.fillText('A supported fault: it can fix this itself',X0+30,Y0+136);}
+else{x.fillText(T<RES?'No operator needed':'Fixed. Only 0.4 m was wasted',X0+30,Y0+96);const f=Math.min(1,Math.max(0,(T-DEC-.3)/(RES-DEC-.8)));x.fillStyle='#A9B6C8';x.font='24px '+F;x.fillText(f<1?'Cleaning the nozzle automatically…':'Nozzle clean · printing resumes',X0+30,Y0+150);rr(X0+30,Y0+172,460,16,8);x.fillStyle='rgba(238,242,246,.15)';x.fill();rr(X0+30,Y0+172,Math.max(16,460*f),16,8);x.fillStyle='#38C6E0';x.fill();}
 x.globalAlpha=1;}
 x.fillStyle='#8594AA';x.font='24px '+F;x.fillText('Simulation, not real footage',DX,580);
 if(T>L-.4){x.globalAlpha=(T-(L-.4))/.4;x.fillStyle='#0B1220';x.fillRect(0,0,1100,600);x.globalAlpha=1;}
